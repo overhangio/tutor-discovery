@@ -37,4 +37,6 @@ call_command(
     "--enabled",
 )
 TUTOR_DISCOVERY_LMS_INIT_EOF
-PYTHONUNBUFFERED=1 ./manage.py lms shell -c "$(cat /tmp/discovery_lms_init.py)"
+# Run the script from its file, such that tracebacks include the failing lines
+PYTHONUNBUFFERED=1 ./manage.py lms shell --no-imports -c \
+  "import pathlib; p = '/tmp/discovery_lms_init.py'; exec(compile(pathlib.Path(p).read_bytes(), p, 'exec'))"
