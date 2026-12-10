@@ -19,6 +19,11 @@ instructions, because git commits are used to generate release notes:
 
 <!-- scriv-insert-here -->
 
+<a id='changelog-22.0.2'></a>
+## v22.0.2 (2026-12-10)
+
+- [Bugfix] Connect the event bus and Celery broker to `REDIS_HOST` and `REDIS_PORT` with `REDIS_USERNAME` and `REDIS_PASSWORD`, instead of `redis:6379` without credentials. (by @ahmed-arb)
+
 <a id='changelog-22.0.1'></a>
 ## v22.0.1 (2026-10-27)
 
